@@ -1,0 +1,13 @@
+image: atlassian/default-image:3
+
+pipelines:
+  default:
+    - step:
+        name: Deploy ke EC2
+        script:
+          - apt-get update && apt-get install -y openssh-client
+          - mkdir -p ~/.ssh
+          - echo "$EC2_SSH_KEY" > ~/.ssh/id_rsa
+          - chmod 600 ~/.ssh/id_rsa
+          - ssh-keyscan $EC2_HOST >> ~/.ssh/known_hosts
+          - scp -r * $EC2_USER@$EC2_HOST:/var/www/html/
